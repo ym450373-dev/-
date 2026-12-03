@@ -748,3 +748,117 @@ async function loadSavedOrders() {
                     <label>📝 ملاحظات:</label>
                     <textarea id="note-${key}" placeholder="اكتب ملاحظة...">${esc(ord.notes || '')}</textarea>
                     <button type="button" class="btn bt
+</div>
+
+                <div class="order-actions">
+                    <button type="button" class="btn btn-edit" style="padding: 6px 12px;" onclick="editOrder('${key}')">✏️ تعديل الأوردر</button>
+                    <button type="button" class="btn btn-danger" style="padding: 6px 12px;" onclick="deleteOrder('${key}')">حذف الأوردر من السحابة</button>
+                </div>
+            </div>
+        `;
+    }
+    container.innerHTML = html;
+}
+
+async function saveNote(key) {
+    const text = document.getElementById(`note-${key}`).value.trim();
+    try {
+        const response = await fetch(`${FIREBASE_URL}/${key}.json`, {
+            method: 'PATCH',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ notes: text })
+        });
+        if (response.ok) {
+            if (globalOrdersData[key]) globalOrdersData[key].notes = text;
+            alert('تم حفظ الملاحظة ✅');
+        } else {
+            alert('تعذر حفظ الملاحظة');
+        }
+    } catch (err) {
+        alert('تعذر الاتصال بالسحابة: ' + err.message);
+    }
+}
+
+async function deleteOrder(key) {
+    if (!confirm('هل أنت تأكد من حذف هذا الأوردر من كافة الموبايلات؟')) return;
+
+    try {
+        await fetch(`${FIREBASE_URL}/${key}.json`, { method: 'DELETE' });
+        loadSavedOrders();
+    } catch (err) {
+        alert('تعذر الحذف: ' + err.message);
+    }
+}
+
+/* ---------- تجميع الكميات ---------- */
+async function loadAggregateSelection() {
+    const container = document.getElementById('aggregate-checkboxes');
+    container.innerHTML = '<div class="loading-text">جاري التحميل... ⏳</div>';
+
+    const orders = await fetchOrdersFromCloud();
+    const keys = Object.keys(orders);
+
+    if (keys.length === 0) {
+        container.innerHTML = '<p>لا توجد أوردرات محفوظة للتجميع.</p>';
+        return;
+    }
+
+    let html = '';
+    keys.forEach(key => {
+        const ord = orders[key];
+        html += `
+            <div class="agg-row">
+                <label>
+                    <input type="checkbox" class="agg-check" value="${key}">
+                    أوردر العميل: <strong>${esc(ord.customer.name)}</strong> - (${ord.totalPrice} ج.م)
+                </label>
+            </div>
+        `;
+    });
+    container.innerHTML = html;
+}
+
+function calculateAggregation() {
+    const selectedKeys = Array.from(document.querySelectorAll('.agg-check:checked')).map(cb => cb.value);
+    let totals = {};
+
+    selectedKeys.forEach(key => {
+        const ord = globalOrdersData[key];
+        if (ord && ord.items) {
+            ord.items.forEach(it => {
+                if (it.isBox && it.boxDetails) {
+                    it.boxDetails.forEach(bd => {
+                        const k = bd.name + '|kg';
+                        totals[k] = (totals[k] || 0) + bd.weightKg;
+                    });
+                } else {
+                    const k = it.name + '|' + (it.unit || 'kg');
+                    totals[k] = (totals[k] || 0) + it.qty;
+                }
+            });
+        }
+    });
+
+    const list = document.getElementById('aggregate-list');
+    const names = Object.keys(totals).sort((a, b) => a.localeCompare(b, 'ar'));
+
+    if (names.length === 0) {
+        alert('برجاء اختيار أوردر واحد على الأقل');
+        document.getElementById('aggregate-result').style.display = 'none';
+        return;
+    }
+
+    list.innerHTML = names.map(n => {
+        const p = n.lastIndexOf('|');
+        return `<li>${esc(n.slice(0, p))}: <strong>${round2(totals[n])} ${unitLabel(n.slice(p + 1))}</strong></li>`;
+    }).join('');
+    document.getElementById('aggregate-result').style.display = 'block';
+}
+
+/* خلفية دونات ووافل وكحك وبسكوت */
+document.body.style.backgroundImage = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cg opacity='.55'%3E%3Cg transform='translate(50 50) rotate(-18)'%3E%3Ccircle r='28' fill='%23ffb3c9'/%3E%3Ccircle r='28' fill='none' stroke='%23ff8fb0' stroke-width='3'/%3E%3Ccircle r='9' fill='%23f2fbfa'/%3E%3Cg fill='%23fff'%3E%3Crect x='-20' y='-10' width='8' height='3' rx='1.5' transform='rotate(35 -16 -8)'/%3E%3Crect x='8' y='-20' width='8' height='3' rx='1.5' transform='rotate(-20 12 -18)'/%3E%3Crect x='12' y='6' width='8' height='3' rx='1.5' transform='rotate(60 16 8)'/%3E%3Crect x='-14' y='14' width='8' height='3' rx='1.5' transform='rotate(-40 -10 16)'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate(165 60) rotate(14)'%3E%3Crect x='-26' y='-26' width='52' height='52' rx='11' fill='%23ffd98a'/%3E%3Cpath d='M-9 -26V26M9 -26V26M-26 -9H26M-26 9H26' stroke='%23eaa94a' stroke-width='3.5'/%3E%3C/g%3E%3Cg transform='translate(60 165)'%3E%3Ccircle r='27' fill='%23f7e6c6'/%3E%3Ccircle r='22' fill='none' stroke='%23e6c68b' stroke-width='2.5' stroke-dasharray='1.5 5' stroke-linecap='round'/%3E%3Ccircle r='6' fill='%23e6c68b'/%3E%3Cg fill='%23e6c68b'%3E%3Ccircle cx='0' cy='-14' r='2.4'/%3E%3Ccircle cx='12' cy='-7' r='2.4'/%3E%3Ccircle cx='12' cy='7' r='2.4'/%3E%3Ccircle cx='0' cy='14' r='2.4'/%3E%3Ccircle cx='-12' cy='7' r='2.4'/%3E%3Ccircle cx='-12' cy='-7' r='2.4'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate(165 165) rotate(20)'%3E%3Ccircle r='27' fill='%23e9bd8c'/%3E%3Cg fill='%238a5a3b'%3E%3Ccircle cx='-9' cy='-8' r='4'/%3E%3Ccircle cx='9' cy='-11' r='3.4'/%3E%3Ccircle cx='11' cy='7' r='4'/%3E%3Ccircle cx='-6' cy='11' r='3.4'/%3E%3Ccircle cx='1' cy='0' r='2.8'/%3E%3C/g%3E%3C/g%3E%3Ccircle cx='110' cy='110' r='3' fill='%239fded6'/%3E%3Ccircle cx='10' cy='110' r='3' fill='%23ffc2b3'/%3E%3Ccircle cx='210' cy='110' r='3' fill='%23ffc2b3'/%3E%3Ccircle cx='110' cy='10' r='3' fill='%239fded6'/%3E%3Ccircle cx='110' cy='210' r='3' fill='%239fded6'/%3E%3C/g%3E%3C/svg%3E")`;
+
+initMenu();
+</script>
+</body>
+</html>
