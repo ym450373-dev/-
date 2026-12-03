@@ -7,56 +7,60 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
     <style>
-        :root { --choc:#5b3a29; --choc2:#8a5a3b; --caramel:#d98e3f; --cream:#fbf6ef; --line:#eadfd1; --green:#2e9e63; --blue:#2f7fc1; --red:#c9473b; --ink:#3a2e27; --muted:#8a7b70; }
+        :root { --pri:#1e9c98; --pri2:#5ccdc0; --prid:#146f6d; --acc:#ff8a73; --acc2:#ffb199; --bg:#f2fbfa; --line:#d3ebe7; --ink:#24424a; --muted:#6f8a90; --green:#34b27b; --blue:#4a90d9; --red:#e5575a; --pink:#ffe6ee; --butter:#fff4d1; }
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif; }
-        body { background: var(--cream); color: var(--ink); padding-bottom: 40px; }
+        body { background-color: var(--bg); background-size: 220px 220px; color: var(--ink); padding-bottom: 40px; }
 
-        .app-header { background: linear-gradient(135deg, var(--choc), var(--choc2)); color: #fff; text-align: center; padding: 26px 15px 62px; border-radius: 0 0 28px 28px; }
-        .app-header .logo { font-size: 38px; }
+        .app-header { background: linear-gradient(135deg, var(--pri), var(--pri2)); color: #fff; text-align: center; padding: 26px 15px 62px; border-radius: 0 0 28px 28px; box-shadow: 0 6px 20px rgba(30,156,152,.25); }
+        .app-header .logo { font-size: 38px; letter-spacing: 6px; }
         .app-header h1 { font-size: 25px; font-weight: 800; margin-top: 2px; }
-        .app-header p { font-size: 13px; opacity: .85; margin-top: 4px; }
+        .app-header p { font-size: 13px; opacity: .9; margin-top: 4px; }
         .container { max-width: 900px; margin: -40px auto 0; padding: 0 12px; }
 
-        .main-nav { display: flex; gap: 6px; background: #fff; padding: 6px; border-radius: 16px; box-shadow: 0 6px 20px rgba(91,58,41,.18); position: sticky; top: 8px; z-index: 20; margin-bottom: 16px; }
-        .tab { flex: 1; padding: 11px 4px; border: none; border-radius: 12px; background: transparent; color: var(--choc); font-weight: 700; font-size: 13px; cursor: pointer; transition: .2s; }
-        .tab.on { background: linear-gradient(135deg, var(--choc), var(--choc2)); color: #fff; box-shadow: 0 3px 10px rgba(91,58,41,.3); }
+        .main-nav { display: flex; gap: 6px; background: #fff; padding: 6px; border-radius: 16px; box-shadow: 0 6px 20px rgba(30,156,152,.2); position: sticky; top: 8px; z-index: 20; margin-bottom: 16px; }
+        .tab { flex: 1; padding: 11px 4px; border: none; border-radius: 12px; background: transparent; color: var(--prid); font-weight: 700; font-size: 13px; cursor: pointer; transition: .2s; }
+        .tab.on { background: linear-gradient(135deg, var(--pri), var(--pri2)); color: #fff; box-shadow: 0 3px 10px rgba(30,156,152,.3); }
 
-        .section { display: none; background: #fff; padding: 18px; border-radius: 18px; box-shadow: 0 4px 18px rgba(91,58,41,.08); border: 1px solid var(--line); }
+        .section { display: none; background: rgba(255,255,255,.92); padding: 18px; border-radius: 18px; box-shadow: 0 4px 18px rgba(30,156,152,.1); border: 1px solid var(--line); }
         .active { display: block; }
-        h2 { color: var(--choc); font-size: 19px; font-weight: 800; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
-        h2::before { content: ""; width: 5px; height: 22px; background: var(--caramel); border-radius: 4px; }
-        h3 { color: var(--choc); font-weight: 800; }
+        h2 { color: var(--prid); font-size: 19px; font-weight: 800; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+        h2::before { content: ""; width: 5px; height: 22px; background: var(--acc); border-radius: 4px; }
+        h3 { color: var(--prid); font-weight: 800; }
 
         .btn { padding: 11px 16px; border: none; border-radius: 12px; cursor: pointer; font-weight: 700; font-size: 14px; transition: .2s; color: #fff; }
         .btn:active { transform: scale(.97); }
-        .btn-primary { background: linear-gradient(135deg, var(--choc), var(--choc2)); }
-        .btn-secondary { background: linear-gradient(135deg, var(--caramel), #e8a45c); }
-        .btn-success { background: linear-gradient(135deg, var(--green), #46b97b); }
+        .btn-primary { background: linear-gradient(135deg, var(--pri), var(--pri2)); }
+        .btn-secondary { background: linear-gradient(135deg, var(--acc), var(--acc2)); }
+        .btn-success { background: linear-gradient(135deg, var(--green), #5fcf9a); }
         .btn-danger { background: var(--red); }
         .btn-edit { background: var(--blue); }
-        .btn-gray { background: #9aa5a6; }
+        .btn-gray { background: #9aa9ad; }
         .btn-lg { width: 100%; padding: 14px; font-size: 16px; margin-top: 14px; }
 
         .form-group { margin-bottom: 12px; }
-        .form-group label { display: block; margin-bottom: 5px; font-weight: 700; font-size: 13px; color: var(--choc); }
+        .form-group label { display: block; margin-bottom: 5px; font-weight: 700; font-size: 13px; color: var(--prid); }
         input, select, textarea { border: 1.5px solid var(--line); border-radius: 10px; background: #fff; font-size: 14px; outline: none; transition: .15s; color: var(--ink); }
-        input:focus, select:focus, textarea:focus { border-color: var(--caramel); box-shadow: 0 0 0 3px rgba(217,142,63,.18); }
+        input:focus, select:focus, textarea:focus { border-color: var(--pri); box-shadow: 0 0 0 3px rgba(30,156,152,.18); }
         .form-group input, .form-group select, textarea { width: 100%; padding: 11px; }
-        input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--green); vertical-align: middle; margin-left: 6px; }
+        input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--pri); vertical-align: middle; margin-left: 6px; }
         textarea { resize: vertical; min-height: 64px; }
         .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
         @media (max-width: 480px) { .grid2 { grid-template-columns: 1fr; } }
 
-        .cat-title { margin-top: 22px; padding: 10px 14px; background: linear-gradient(270deg, #fdf0e0, #fff); border-right: 5px solid var(--caramel); border-radius: 10px; color: var(--choc); font-weight: 800; font-size: 15px; }
+        .cat-title { margin-top: 22px; padding: 10px 14px; background: linear-gradient(270deg, var(--pink), #fff); border-right: 5px solid var(--acc); border-radius: 10px; color: var(--prid); font-weight: 800; font-size: 15px; }
         .cat-title small { font-weight: 600; color: var(--muted); margin-right: 6px; }
         .menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; margin-top: 10px; max-height: 350px; overflow-y: auto; padding: 4px; }
-        .menu-item { background: #fffdfa; padding: 10px 12px; border-radius: 12px; border: 1.5px solid var(--line); display: flex; justify-content: space-between; align-items: center; gap: 8px; transition: .15s; }
-        .menu-item:hover, .menu-item:focus-within { border-color: var(--caramel); box-shadow: 0 2px 10px rgba(217,142,63,.2); }
+        .menu-item { background: #fff; padding: 10px 12px; border-radius: 12px; border: 1.5px solid var(--line); display: flex; justify-content: space-between; align-items: center; gap: 8px; transition: .15s; }
+        .menu-item:hover, .menu-item:focus-within { border-color: var(--acc2); box-shadow: 0 2px 10px rgba(255,138,115,.22); }
         .menu-item input[type="number"] { width: 78px; padding: 7px; text-align: center; font-weight: 700; }
+        .unit-item { flex-wrap: wrap; background: #fffaf7; border-color: #ffd9cc; }
+        .unit-tag { background: var(--pink); color: #c2476d; padding: 1px 8px; border-radius: 20px; font-weight: 700; font-size: 11px; }
+        .unit-inputs { display: flex; gap: 6px; width: 100%; }
+        .unit-inputs input[type="number"] { flex: 1; width: 0; }
 
-        .box-section { background: #fff7ec; padding: 15px; border-radius: 14px; border: 1.5px dashed var(--caramel); margin-top: 20px; }
-        .box-section.blue { background: #eef6fd; border-color: var(--blue); }
-        .box-card { background: #fff; border: 1px solid #ecd3b3; border-radius: 12px; padding: 12px; margin-top: 12px; box-shadow: 0 2px 8px rgba(0,0,0,.04); }
+        .box-section { background: var(--butter); padding: 15px; border-radius: 14px; border: 1.5px dashed #f0c75e; margin-top: 20px; }
+        .box-section.alt { background: var(--pink); border-color: #f59ab5; }
+        .box-card { background: #fff; border: 1px solid #f5e1a8; border-radius: 12px; padding: 12px; margin-top: 12px; box-shadow: 0 2px 8px rgba(0,0,0,.04); }
         .box-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
         .box-add-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
         .box-add-row select { flex: 2 1 160px; padding: 9px; }
@@ -70,30 +74,30 @@
 
         .edit-banner { display: none; background: #fff3cd; border: 1.5px solid #e0a800; padding: 10px 12px; border-radius: 12px; margin-bottom: 15px; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
 
-        .invoice { background: #fffdf9; border: 2px dashed var(--choc2); padding: 16px; margin-top: 20px; border-radius: 16px; }
+        .invoice { background: #fff; border: 2px dashed var(--pri); padding: 16px; margin-top: 20px; border-radius: 16px; }
         .invoice h3 { border-bottom: 1px solid var(--line); padding-bottom: 6px; margin-bottom: 10px; }
         .invoice-list { list-style: none; margin-bottom: 10px; }
         .invoice-list li { padding: 7px 0; border-bottom: 1px dashed var(--line); }
         .li-line { display: flex; justify-content: space-between; gap: 8px; }
         .box-sub { font-size: 13px; color: var(--muted); margin: 3px 0 0; padding-right: 18px; }
-        .total-pill { background: linear-gradient(135deg, var(--choc), var(--choc2)); color: #fff; text-align: center; font-weight: 800; font-size: 17px; padding: 10px; border-radius: 12px; margin-top: 10px; }
+        .total-pill { background: linear-gradient(135deg, var(--acc), var(--acc2)); color: #fff; text-align: center; font-weight: 800; font-size: 17px; padding: 10px; border-radius: 12px; margin-top: 10px; }
 
-        .order-card { background: #fff; border: 1px solid var(--line); border-right: 5px solid var(--caramel); padding: 15px; border-radius: 14px; margin-bottom: 14px; box-shadow: 0 3px 12px rgba(91,58,41,.07); }
+        .order-card { background: #fff; border: 1px solid var(--line); border-right: 5px solid var(--acc); padding: 15px; border-radius: 14px; margin-bottom: 14px; box-shadow: 0 3px 12px rgba(30,156,152,.08); }
         .order-card h3 { font-size: 16px; }
         .order-notes { margin-top: 10px; background: #fffbe6; border: 1px solid #f0e2a0; border-radius: 10px; padding: 10px; }
         .order-notes label { font-weight: 700; font-size: 13px; }
         .order-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
-        .agg-row { background: #fffdfa; border: 1.5px solid var(--line); border-radius: 12px; padding: 10px 12px; margin-bottom: 8px; }
+        .agg-row { background: #fff; border: 1.5px solid var(--line); border-radius: 12px; padding: 10px 12px; margin-bottom: 8px; }
         .agg-row label { cursor: pointer; display: block; }
-        .summary-box { background: #eaf8f0; padding: 15px; border-radius: 14px; margin-top: 15px; border: 1.5px solid var(--green); }
+        .summary-box { background: #e6f8ef; padding: 15px; border-radius: 14px; margin-top: 15px; border: 1.5px solid var(--green); }
         .summary-box li { padding: 3px 0; }
-        .loading-text { text-align: center; color: var(--caramel); font-weight: 700; font-size: 16px; margin: 20px 0; }
+        .loading-text { text-align: center; color: var(--acc); font-weight: 700; font-size: 16px; margin: 20px 0; }
     </style>
 </head>
 <body>
 
 <header class="app-header">
-    <div class="logo">🍪</div>
+    <div class="logo">🍩🧇🍪</div>
     <h1>نظام الأوردرات</h1>
     <p>تسجيل وإدارة أوردرات الحلويات</p>
 </header>
@@ -148,14 +152,15 @@
                 <button type="button" class="btn btn-secondary" style="margin-top: 12px; width: 100%;" onclick="addBox()">➕ إضافة علبة جديدة</button>
             </div>
 
-            <div class="box-section blue">
+            <div class="box-section alt">
                 <h3>✨ إضافة صنف جديد (مش في المنيو)</h3>
-                <p style="font-size: 13px; color: var(--muted); margin: 5px 0 10px;">اكتب الاسم، واختار بالكيلو أو بالقطعة، واكتب السعر والكمية.</p>
+                <p style="font-size: 13px; color: var(--muted); margin: 5px 0 10px;">اكتب الاسم، واختار بالكيلو أو بالقطعة أو بالطبق، واكتب السعر والكمية.</p>
                 <div class="custom-grid">
                     <input type="text" id="custom-name" class="full" placeholder="اسم الصنف">
                     <select id="custom-unit" onchange="updateCustomUnit()">
                         <option value="kg">بالكيلو</option>
                         <option value="piece">بالقطعة</option>
+                        <option value="tray">بالطبق</option>
                     </select>
                     <input type="number" id="custom-price" min="0" step="any" placeholder="سعر الكيلو">
                     <input type="number" id="custom-qty" min="0" step="0.25" placeholder="الكمية (كيلو)">
@@ -229,7 +234,10 @@ const menuData = {
         { name: "كوكيز فانيليا", price: 280 },
         { name: "كوكيز شوكولاتة", price: 280 },
         { name: "كوكيز حشوات", price: 380 },
-        { name: "دونـت", price: 100 }
+        { name: "دونـت", price: 100 },
+        { name: "كيكة (بالطبق)", price: 0, unit: "tray" },
+        { name: "دونات (بالطبق)", price: 0, unit: "tray" },
+        { name: "بامبوليني (بالقطعة)", price: 0, unit: "piece" }
     ],
     nz: [
         { name: "بسكويت نسكافية (نيوزيلاندي)", price: 680 },
@@ -273,8 +281,7 @@ const groups = [
     { key: 'regular', prefix: 'reg', label: 'الأنواع والشوكلاتات' },
     { key: 'nz', prefix: 'nz', label: 'هيلثي - نيوزيلاندي' },
     { key: 'fern', prefix: 'fern', label: 'هيلثي - فيرن' }
-];
-    let currentInvoiceData = null;
+];let currentInvoiceData = null;
 let globalOrdersData = {};
 let boxes = [];
 let customItems = [];
@@ -297,18 +304,30 @@ function initMenu() {
 function renderCategory(containerId, items, prefix) {
     const container = document.getElementById(containerId);
     if (!container) return;
-    container.innerHTML = '';
+    let html = '';
     items.forEach((item, index) => {
-        container.innerHTML += `
+        const unit = item.unit || 'kg';
+        if (unit === 'kg') {
+            html += `
             <div class="menu-item">
                 <div>
                     <div><strong>${item.name}</strong></div>
                     <small style="color: #777;">${item.price} ج/ك</small>
                 </div>
                 <input type="number" id="${prefix}-${index}" min="0" step="0.25" placeholder="كيلو">
-            </div>
-        `;
+            </div>`;
+        } else {
+            html += `
+            <div class="menu-item unit-item">
+                <div><strong>${item.name}</strong> <span class="unit-tag">${unitLabel(unit)}</span></div>
+                <div class="unit-inputs">
+                    <input type="number" id="${prefix}-${index}-p" min="0" step="any" placeholder="سعر ${unitLabel(unit)}" value="${item.price || ''}">
+                    <input type="number" id="${prefix}-${index}" min="0" step="1" placeholder="العدد">
+                </div>
+            </div>`;
+        }
     });
+    container.innerHTML = html;
 }
 
 function showSection(sectionId) {
@@ -317,14 +336,14 @@ function showSection(sectionId) {
     document.querySelectorAll('.tab').forEach(t => t.classList.toggle('on', t.dataset.sec === sectionId));
 }
 
-/* ---------- أصناف إضافية (خارج المنيو) - بالكيلو أو بالقطعة ---------- */
-function unitLabel(u) { return u === 'piece' ? 'قطعة' : 'كيلو'; }
+/* ---------- أصناف إضافية (خارج المنيو) - بالكيلو أو بالقطعة أو بالطبق ---------- */
+function unitLabel(u) { return u === 'piece' ? 'قطعة' : (u === 'tray' ? 'طبق' : 'كيلو'); }
 
 function updateCustomUnit() {
-    const piece = document.getElementById('custom-unit').value === 'piece';
-    document.getElementById('custom-price').placeholder = piece ? 'سعر القطعة' : 'سعر الكيلو';
-    document.getElementById('custom-qty').placeholder = piece ? 'العدد (قطعة)' : 'الكمية (كيلو)';
-    document.getElementById('custom-qty').step = piece ? '1' : '0.25';
+    const u = document.getElementById('custom-unit').value;
+    document.getElementById('custom-price').placeholder = 'سعر ' + unitLabel(u);
+    document.getElementById('custom-qty').placeholder = u === 'kg' ? 'الكمية (كيلو)' : 'العدد (' + unitLabel(u) + ')';
+    document.getElementById('custom-qty').step = u === 'kg' ? '0.25' : '1';
 }
 function renderCustomItems() {
     const c = document.getElementById('custom-items-list');
@@ -341,8 +360,8 @@ function addCustomItem() {
     const price = parseFloat(document.getElementById('custom-price').value);
     const qty = parseFloat(document.getElementById('custom-qty').value);
     if (!name) { alert('اكتب اسم الصنف'); return; }
-    if (!(price > 0)) { alert(unit === 'piece' ? 'اكتب سعر القطعة' : 'اكتب سعر الكيلو'); return; }
-    if (!(qty > 0)) { alert(unit === 'piece' ? 'اكتب عدد القطع' : 'اكتب الكمية بالكيلو'); return; }
+    if (!(price > 0)) { alert('اكتب السعر'); return; }
+    if (!(qty > 0)) { alert('اكتب الكمية أو العدد'); return; }
     customItems.push({ name: name, price: price, qty: qty, unit: unit });
     ['custom-name', 'custom-price', 'custom-qty'].forEach(id => document.getElementById(id).value = '');
     renderCustomItems();
@@ -420,7 +439,7 @@ function renderBoxes() {
                     <input type="number" id="bcp-${i}" min="0" placeholder="سعر الكيلو">
                     <button type="button" class="btn btn-secondary" style="padding:8px 12px;" onclick="addBoxCustom(${i})">إضافة صنف جديد</button>
                 </div>
-                <p style="margin-top:8px;font-size:13px;color:#6b4226;" id="bsum-${i}">${boxSummaryText(box)}</p>
+                <p style="margin-top:8px;font-size:13px;color:var(--prid);" id="bsum-${i}">${boxSummaryText(box)}</p>
             </div>`;
     });
     c.innerHTML = html;
@@ -481,7 +500,7 @@ function itemsHtml(items) {
                 <div class="box-sub">سعر العلبة الواحدة: ${it.price} ج</div>
             </li>`;
         } else {
-            h += `<li><div class="li-line"><span>${esc(it.name)} (${it.qty} ${unitLabel(it.unit)}${it.custom ? ' × ' + it.price + ' ج' : ''})</span><span>${it.total} ج.م</span></div></li>`;
+            h += `<li><div class="li-line"><span>${esc(it.name)} (${it.qty} ${unitLabel(it.unit)}${(it.custom || (it.unit && it.unit !== 'kg')) ? ' × ' + it.price + ' ج' : ''})</span><span>${it.total} ج.م</span></div></li>`;
         }
     });
     return h + '</ul>';
@@ -499,20 +518,29 @@ function calculateInvoice() {
     let items = [];
     let totalPrice = 0;
 
+    let missingPrice = null;
     const processItems = (dataList, prefix) => {
         dataList.forEach((item, idx) => {
             const input = document.getElementById(`${prefix}-${idx}`);
             const qty = input ? parseFloat(input.value) || 0 : 0;
             if (qty > 0) {
-                const itemTotal = round2(qty * item.price);
+                const unit = item.unit || 'kg';
+                let price = item.price;
+                if (unit !== 'kg') {
+                    const pin = document.getElementById(`${prefix}-${idx}-p`);
+                    price = parseFloat(pin && pin.value) || item.price;
+                    if (!(price > 0)) { missingPrice = item.name; return; }
+                }
+                const itemTotal = round2(qty * price);
                 totalPrice += itemTotal;
-                items.push({ name: item.name, qty: qty, price: item.price, total: itemTotal });
+                items.push({ name: item.name, qty: qty, price: price, total: itemTotal, unit: unit });
             }
         });
     };
     processItems(menuData.regular, 'reg');
     processItems(menuData.nz, 'nz');
     processItems(menuData.fern, 'fern');
+    if (missingPrice) { alert('اكتب سعر: ' + missingPrice); return; }
 
     customItems.forEach(ci => {
         const t = round2(ci.qty * ci.price);
@@ -649,7 +677,12 @@ function editOrder(key) {
             let found = false;
             if (!it.custom) groups.forEach(g => {
                 const idx = menuData[g.key].findIndex(m => m.name === it.name);
-                if (idx >= 0) { document.getElementById(`${g.prefix}-${idx}`).value = it.qty; found = true; }
+                if (idx >= 0) {
+                    document.getElementById(`${g.prefix}-${idx}`).value = it.qty;
+                    const pin = document.getElementById(`${g.prefix}-${idx}-p`);
+                    if (pin) pin.value = it.price;
+                    found = true;
+                }
             });
             if (!found) customItems.push({ name: it.name, price: it.price, qty: it.qty, unit: it.unit || 'kg' });
         }
@@ -714,115 +747,4 @@ async function loadSavedOrders() {
                 <div class="order-notes">
                     <label>📝 ملاحظات:</label>
                     <textarea id="note-${key}" placeholder="اكتب ملاحظة...">${esc(ord.notes || '')}</textarea>
-                    <button type="button" class="btn btn-success" style="padding: 5px 10px; margin-top: 6px;" onclick="saveNote('${key}')">حفظ الملاحظة</button>
-                </div>
-
-                <div class="order-actions">
-                    <button type="button" class="btn btn-edit" style="padding: 6px 12px;" onclick="editOrder('${key}')">✏️ تعديل الأوردر</button>
-                    <button type="button" class="btn btn-danger" style="padding: 6px 12px;" onclick="deleteOrder('${key}')">حذف الأوردر من السحابة</button>
-                </div>
-            </div>
-        `;
-    }
-    container.innerHTML = html;
-}
-
-async function saveNote(key) {
-    const text = document.getElementById(`note-${key}`).value.trim();
-    try {
-        const response = await fetch(`${FIREBASE_URL}/${key}.json`, {
-            method: 'PATCH',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ notes: text })
-        });
-        if (response.ok) {
-            if (globalOrdersData[key]) globalOrdersData[key].notes = text;
-            alert('تم حفظ الملاحظة ✅');
-        } else {
-            alert('تعذر حفظ الملاحظة');
-        }
-    } catch (err) {
-        alert('تعذر الاتصال بالسحابة: ' + err.message);
-    }
-}
-
-async function deleteOrder(key) {
-    if (!confirm('هل أنت تأكد من حذف هذا الأوردر من كافة الموبايلات؟')) return;
-
-    try {
-        await fetch(`${FIREBASE_URL}/${key}.json`, { method: 'DELETE' });
-        loadSavedOrders();
-    } catch (err) {
-        alert('تعذر الحذف: ' + err.message);
-    }
-}
-
-/* ---------- تجميع الكميات ---------- */
-async function loadAggregateSelection() {
-    const container = document.getElementById('aggregate-checkboxes');
-    container.innerHTML = '<div class="loading-text">جاري التحميل... ⏳</div>';
-
-    const orders = await fetchOrdersFromCloud();
-    const keys = Object.keys(orders);
-
-    if (keys.length === 0) {
-        container.innerHTML = '<p>لا توجد أوردرات محفوظة للتجميع.</p>';
-        return;
-    }
-
-    let html = '';
-    keys.forEach(key => {
-        const ord = orders[key];
-        html += `
-            <div class="agg-row">
-                <label>
-                    <input type="checkbox" class="agg-check" value="${key}">
-                    أوردر العميل: <strong>${esc(ord.customer.name)}</strong> - (${ord.totalPrice} ج.م)
-                </label>
-            </div>
-        `;
-    });
-    container.innerHTML = html;
-}
-
-function calculateAggregation() {
-    const selectedKeys = Array.from(document.querySelectorAll('.agg-check:checked')).map(cb => cb.value);
-    let totals = {};
-
-    selectedKeys.forEach(key => {
-        const ord = globalOrdersData[key];
-        if (ord && ord.items) {
-            ord.items.forEach(it => {
-                if (it.isBox && it.boxDetails) {
-                    it.boxDetails.forEach(bd => {
-                        const k = bd.name + '|kg';
-                        totals[k] = (totals[k] || 0) + bd.weightKg;
-                    });
-                } else {
-                    const k = it.name + '|' + (it.unit || 'kg');
-                    totals[k] = (totals[k] || 0) + it.qty;
-                }
-            });
-        }
-    });
-
-    const list = document.getElementById('aggregate-list');
-    const names = Object.keys(totals).sort((a, b) => a.localeCompare(b, 'ar'));
-
-    if (names.length === 0) {
-        alert('برجاء اختيار أوردر واحد على الأقل');
-        document.getElementById('aggregate-result').style.display = 'none';
-        return;
-    }
-
-    list.innerHTML = names.map(n => {
-        const p = n.lastIndexOf('|');
-        return `<li>${esc(n.slice(0, p))}: <strong>${round2(totals[n])} ${unitLabel(n.slice(p + 1))}</strong></li>`;
-    }).join('');
-    document.getElementById('aggregate-result').style.display = 'block';
-}
-
-initMenu();
-</script>
-</body>
-</html>
+                    <button type="button" class="btn bt
